@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #fafaf9;
+  --ink: #18181b;
+  --ink-soft: #52525b;
+  --line: #e4e4e7;
+  --signal: #d7263d;
+  --paper-raised: #f1f1ef;
+}
+
+:root[data-theme="dark"] {
+  --paper: #0c0c0d;
+  --ink: #f2f2f0;
+  --ink-soft: #9a9a97;
+  --line: #262626;
+  --signal: #ff4b63;
+  --paper-raised: #151515;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0c0c0d;
+    --ink: #f2f2f0;
+    --ink-soft: #9a9a97;
+    --line: #262626;
+    --signal: #ff4b63;
+    --paper-raised: #151515;
+  }
+}
+
+* {
+  border-color: var(--line);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 26s linear infinite;
+}
+
+/*
+ * The signature stamp's idle life: a slow, physical-feeling wobble so the
+ * mark reads as alive even before anyone touches it — the cue that it's
+ * interactive, not decoration. Quiet enough to never compete with the
+ * headline; noticeable enough to catch a passing eye.
+ */
+@keyframes signature-stamp-wobble {
+  0%,
+  100% {
+    transform: rotate(-3deg) scale(1);
+  }
+  50% {
+    transform: rotate(3deg) scale(1.035);
+  }
+}
+
+.signature-stamp-idle {
+  display: inline-block;
+  animation: signature-stamp-wobble 4.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.signature-stamp-idle:hover,
+.signature-stamp-idle:focus-within {
+  animation-play-state: paused;
+}
+
+@keyframes signature-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.signature-ping {
+  animation: signature-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  .signature-stamp-idle {
+    animation: none;
+  }
+  .signature-ping {
+    animation: none;
+  }
+}
