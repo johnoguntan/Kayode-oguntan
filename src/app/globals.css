@@ -2,194 +2,173 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Design tokens. Warm paper and ink, near-black bands for contrast, and one
+ * pastel per kind of work: lavender = products, mint = cloud, butter =
+ * client web (and the greeting). Green (--signal) only ever means "live".
+ */
 :root {
-  --paper: #fafaf9;
-  --ink: #18181b;
-  --ink-soft: #52525b;
-  --line: #e4e4e7;
-  --signal: #d7263d;
-  --paper-raised: #f1f1ef;
-  /* Second stage light, used deliberately and sparingly — the gold that
-     shows up in a set at 2am, not a rainbow. */
-  --accent: #c98a1f;
-}
-
-:root[data-theme="dark"] {
-  --paper: #0c0c0d;
-  --ink: #f2f2f0;
-  --ink-soft: #9a9a97;
-  --line: #262626;
-  --signal: #ff4b63;
-  --paper-raised: #151515;
-  --accent: #ffb020;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #0c0c0d;
-    --ink: #f2f2f0;
-    --ink-soft: #9a9a97;
-    --line: #262626;
-    --signal: #ff4b63;
-    --paper-raised: #151515;
-    --accent: #ffb020;
-  }
+  --paper: 246 242 234;
+  --raised: 239 234 223;
+  --chip: 234 228 216;
+  --ink: 18 18 18;
+  --ink-soft: 90 86 80;
+  --ink-faint: 113 107 98;
+  --line: 222 215 201;
+  --line-strong: 214 207 193;
+  --night: 16 16 17;
+  --night-line: 52 51 47;
+  --night-soft: 163 158 149;
+  --lavender: 229 222 247;
+  --mint: 211 240 223;
+  --butter: 255 228 92;
+  --pink: 255 217 240;
+  --signal: 11 122 75;
+  color-scheme: light;
 }
 
 * {
-  border-color: var(--line);
+  border-color: rgb(var(--line));
+}
+
+html {
+  scroll-padding-top: 6rem;
+  background: rgb(var(--paper));
 }
 
 body {
-  background: var(--paper);
-  color: var(--ink);
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgb(var(--butter));
+  color: rgb(var(--ink));
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--ink));
+  outline-offset: 3px;
+}
+
+@layer components {
+  /* The signature move: square chips round into pills on hover, pills square off. */
+  .chip-sq {
+    border-radius: 3px;
+    transition: border-radius 0.9s cubic-bezier(0.19, 1, 0.22, 1), background-color 0.4s, color 0.4s;
+  }
+  .chip-sq:hover {
+    border-radius: 999px;
+  }
+  .chip-pill {
+    border-radius: 999px;
+    transition: border-radius 0.9s cubic-bezier(0.19, 1, 0.22, 1), background-color 0.4s, color 0.4s;
+  }
+  .chip-pill:hover {
+    border-radius: 3px;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+  .text-pretty {
+    text-wrap: pretty;
+  }
 }
 
-@keyframes marquee {
+/* Entrance motion — CSS only, never hides content without JS or under reduced motion. */
+@keyframes reveal-up {
   from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  animation: marquee 26s linear infinite;
-}
-
-/*
- * The signature stamp's idle life: it spins, constantly, like a record on
- * a deck — never stops on its own, the way a real turntable doesn't. The
- * hover tilt (a separate spring transform on the inner button) layers on
- * top of this rather than replacing it, so touching it just adds a wobble
- * to a disc that's already turning.
- */
-@keyframes signature-stamp-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/*
- * The corner "on air" indicator: bars that never stop moving, independent
- * of scroll or hover — a constant, ambient signal of life rather than a
- * one-shot pulse.
- */
-@keyframes eq-bar {
-  0%,
-  100% {
-    transform: scaleY(0.25);
-  }
-  50% {
-    transform: scaleY(1);
-  }
-}
-
-.eq-bar {
-  transform-origin: bottom;
-  animation-name: eq-bar;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-}
-
-.signature-stamp-idle {
-  display: inline-block;
-  animation: signature-stamp-spin 7s linear infinite;
-}
-
-@keyframes signature-ping {
-  0% {
-    transform: scale(1);
-    opacity: 0.75;
-  }
-  75%,
-  100% {
-    transform: scale(2.4);
     opacity: 0;
+    transform: translateY(10px);
   }
-}
-
-.signature-ping {
-  animation: signature-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-/*
- * Spotlight border: a 1px ring that only becomes visible where a radial
- * gradient centered on the cursor intersects it. Two background layers —
- * the gradient on top, a flat --line fill underneath — so the card reads
- * as an ordinary bordered box until touched, then the border itself lights
- * up right where the cursor is. --x/--y are set directly on the node by
- * SpotlightCard, no re-render involved.
- */
-.spotlight-card {
-  position: relative;
-  height: 100%;
-  border-radius: 2px;
-  padding: 1px;
-  background:
-    radial-gradient(
-      280px circle at var(--x, -999px) var(--y, -999px),
-      color-mix(in srgb, var(--spot, var(--signal)) 85%, transparent) 0%,
-      transparent 60%
-    ),
-    var(--line);
-  transition: background-color 0.3s;
-}
-
-.spotlight-card-inner {
-  position: relative;
-  height: 100%;
-  border-radius: 1px;
-  background: var(--paper);
-}
-
-/*
- * Hero terminal: the hero's "alive" signal, take four. At rest, just a
- * blinking cursor — the one piece of continuous motion, and an idiom
- * anyone recognizes as "this is live," not decoration. Everything else
- * (the typewriter effect, cycling to the next command) only happens on
- * click — the interaction is the point, not ambient motion running
- * whether anyone's looking or not.
- */
-@keyframes hero-terminal-blink {
-  0%,
-  49% {
+  to {
     opacity: 1;
+    transform: none;
   }
-  50%,
-  100% {
+}
+@keyframes greet {
+  from {
     opacity: 0;
+    transform: translateY(40%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-.hero-terminal-caret {
-  animation: hero-terminal-blink 1s step-end infinite;
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-load {
+    animation: reveal-up 0.7s cubic-bezier(0.19, 1, 0.22, 1) both;
+  }
+  .greet-in {
+    animation: greet 0.5s cubic-bezier(0.19, 1, 0.22, 1) both;
+  }
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none;
+  .chip-sq,
+  .chip-pill {
+    transition: none;
   }
-  .signature-stamp-idle {
-    animation: none;
+}
+
+/* Logo, direction A ("Node"). One play, ~2.4s. Final state = the static mark. */
+.logo-anim * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.logo-ring {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logo-anim .logo-edge {
+    stroke-dasharray: 400;
+    animation: logo-draw 0.8s cubic-bezier(0.65, 0, 0.35, 1) both;
   }
-  .signature-ping {
-    animation: none;
+  .logo-anim .logo-fill {
+    animation: logo-fill 0.5s ease 0.7s both;
   }
-  .eq-bar {
-    animation: none;
+  .logo-anim .logo-txt {
+    animation: logo-txt 0.5s cubic-bezier(0.19, 1, 0.22, 1) 0.95s both;
   }
-  .hero-terminal-caret {
-    animation: none;
+  .logo-anim .logo-dot {
+    animation: logo-dot 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.3s both;
   }
+  .logo-anim .logo-ring {
+    animation: logo-ring 0.9s ease-out 2.05s both;
+  }
+}
+@keyframes logo-draw {
+  from { stroke-dashoffset: 400; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes logo-fill {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes logo-txt {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes logo-dot {
+  0% { opacity: 0; transform: translate(-72px, 72px) scale(0.6); }
+  15% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes logo-ring {
+  0% { opacity: 0; transform: scale(1); }
+  8% { opacity: 0.9; }
+  100% { opacity: 0; transform: scale(2.4); }
 }

@@ -1,62 +1,60 @@
-import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
-import { CONTACT } from "@/lib/content";
-import { Magnetic } from "./magnetic";
+import { CONTACT, AVAILABILITY } from "@/lib/content";
+import { Container, Status } from "./ui";
 import { Reveal } from "./reveal";
 
 const CHANNELS = [
   { label: "Email", value: CONTACT.email, href: `mailto:${CONTACT.email}` },
+  ...(CONTACT.booking ? [{ label: "Call", value: "Book a time", href: CONTACT.booking }] : []),
   { label: "Phone", value: CONTACT.phone, href: `tel:${CONTACT.phone.replace(/\s+/g, "")}` },
-  { label: "GitHub", value: "View profile", href: CONTACT.github },
-  { label: "LinkedIn", value: "Connect", href: CONTACT.linkedin },
+  { label: "GitHub", value: "github.com/johnoguntan", href: CONTACT.github },
+  { label: "LinkedIn", value: "in/oguntan-kayode", href: CONTACT.linkedin },
+  { label: "CV", value: "Download PDF", href: CONTACT.resume },
 ];
 
-// The one section on the page that inverts — a deliberate full-bleed break
-// in the rhythm, and the last thing anyone reads before the footer. Not a
-// form (no mailing list to wire it to yet), just the clearest possible
-// invitation to actually reach out.
-export function ContactCTA() {
+/** The dark band before the footer. */
+export function ContactCTA({ index = "06" }: { index?: string }) {
   return (
-    <section className="relative mx-[calc(50%-50vw)] w-screen bg-ink text-paper">
-      <div className="mx-auto max-w-content px-6 py-20 md:py-28">
-        <Reveal>
-          <h2 className="max-w-[16ch] text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
-            Building something ambitious? Let&rsquo;s talk.
+    <section id="contact" className="scroll-mt-20 bg-night text-paper">
+      <Container className="grid grid-cols-1 gap-12 py-20 md:grid-cols-12 md:gap-10 md:py-28">
+        <Reveal className="md:col-span-6">
+          <span className="font-mono text-sm text-night-soft">({index})</span>
+          <h2 className="mt-5 flex flex-wrap gap-1.5 font-pixel text-title font-medium" aria-label="Hiring for a senior full-stack or cloud role?">
+            {["Hiring for a", "senior", "full-stack", "or cloud role?"].map((w, i) => (
+              <span key={w} aria-hidden className={`px-[0.35em] pb-[0.16em] pt-[0.06em] ${i % 2 ? "chip-pill" : "chip-sq"} ${i === 1 ? "bg-lavender text-ink" : i === 3 ? "bg-mint text-ink" : "border border-night-line"}`}>
+                {w}
+              </span>
+            ))}
           </h2>
-        </Reveal>
-        <Reveal delay={0.15}>
-          <p className="mt-5 max-w-[50ch] text-paper/70">
-            Open to full-stack and cloud roles, and to hard, well-scoped
-            freelance builds. Pick whichever channel you&rsquo;ll actually use.
+          <p className="mt-6 max-w-[44ch] text-lg text-night-soft">
+            Also open to contracts and well-scoped freelance builds. Pick whichever channel suits you.
           </p>
+          <div className="mt-8 flex flex-col items-start gap-2">
+            {AVAILABILITY.open && <Status active onDark>{AVAILABILITY.headline}</Status>}
+            <p className="font-mono text-label uppercase text-night-soft">
+              {AVAILABILITY.timezone} · {AVAILABILITY.overlap}
+            </p>
+          </div>
         </Reveal>
-
-        <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {CHANNELS.map((channel, i) => (
-            <Reveal key={channel.label} delay={0.2 + i * 0.06}>
-              <Magnetic strength={0.3}>
-                <a
-                  href={channel.href}
-                  target={channel.href.startsWith("mailto:") || channel.href.startsWith("tel:") ? undefined : "_blank"}
-                  rel="noreferrer"
-                  className={`group flex items-center justify-between gap-3 border border-paper/20 px-5 py-4 transition-colors hover:bg-paper/5 ${
-                    i % 2 === 0 ? "hover:border-signal" : "hover:border-accent"
-                  }`}
-                >
-                  <span>
-                    <span className="block font-mono text-xs text-paper/60">{channel.label}</span>
-                    <span className="mt-1 block truncate text-paper">{channel.value}</span>
-                  </span>
-                  <ArrowUpRight
-                    size={16}
-                    weight="bold"
-                    className="shrink-0 text-paper/50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-paper"
-                  />
-                </a>
-              </Magnetic>
-            </Reveal>
+        <ul className="self-start divide-y divide-night-line border-y border-night-line md:col-span-6">
+          {CHANNELS.map((c) => (
+            <li key={c.label}>
+              <a
+                href={c.href}
+                target={c.href.startsWith("mailto:") || c.href.startsWith("tel:") || c.href.startsWith("/") ? undefined : "_blank"}
+                rel="noreferrer"
+                {...(c.href.endsWith(".pdf") ? { download: true } : {})}
+                className="group grid grid-cols-12 items-center gap-4 py-4"
+              >
+                <span className="col-span-3 font-mono text-label uppercase text-night-soft">{c.label}</span>
+                <span className="col-span-8 truncate transition-colors group-hover:text-butter">{c.value}</span>
+                <span aria-hidden className="chip-sq col-span-1 inline-flex h-8 w-8 items-center justify-center justify-self-end border border-night-line group-hover:bg-butter group-hover:text-ink">
+                  ↗
+                </span>
+              </a>
+            </li>
           ))}
         </ul>
-      </div>
+      </Container>
     </section>
   );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import localFont from "next/font/local";
+import "@fontsource/pixelify-sans/500.css";
 import "./globals.css";
 import { PERSON, SITE_URL } from "@/lib/content";
 
@@ -18,12 +18,12 @@ const geistMono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${PERSON.name} — ${PERSON.role}`,
-    template: `%s — ${PERSON.name}`,
+    default: PERSON.seoTitle,
+    template: `%s | ${PERSON.name}`,
   },
   description: PERSON.seoDescription,
   openGraph: {
-    title: `${PERSON.name} — ${PERSON.role}`,
+    title: PERSON.seoTitle,
     description: PERSON.seoDescription,
     url: SITE_URL,
     siteName: PERSON.name,
@@ -32,16 +32,13 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${PERSON.name} — ${PERSON.role}`,
+    title: PERSON.seoTitle,
     description: PERSON.seoDescription,
   },
 };
 
 export const viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c0c0d" },
-  ],
+  themeColor: "#F6F2EA",
 };
 
 export default function RootLayout({
@@ -52,20 +49,8 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased bg-paper text-ink selection:bg-signal selection:text-paper`}
+        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased bg-paper text-ink`}
       >
-        {/* Applies a saved theme choice before first paint, so the corner
-            toggle's preference sticks without a flash of the wrong theme. */}
-        <Script id="theme-init" strategy="beforeInteractive">
-          {`
-            try {
-              var t = localStorage.getItem("ko-theme");
-              if (t === "light" || t === "dark") {
-                document.documentElement.setAttribute("data-theme", t);
-              }
-            } catch (e) {}
-          `}
-        </Script>
         {children}
       </body>
     </html>

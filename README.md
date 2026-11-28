@@ -1,54 +1,44 @@
-# Kay Oguntan — portfolio site
+# Kayode Oguntan — portfolio
 
-Next.js 14 (App Router) + TypeScript + Tailwind. Two routes: `/` (bio, work
-feed teaser, stack, experience, now, contact) and `/work` (full case-by-case
-feed with placeholder image slots).
+Next.js 14 (App Router) · TypeScript · Tailwind. No animation library —
+entrance motion is CSS-only (scroll-driven where supported) and content is
+always in the HTML.
 
-## Before this ships, fill in
+Routes: `/` · `/work` · `/work/[slug]` (one page per project with a `caseStudy`).
 
-All of these are marked with `[[double brackets]]` in `src/lib/content.ts`,
-or as `undefined` links you can see in that file:
+## How it's organised
 
-1. **Brand name.** `BRAND.studioName` — set it to whichever you land on
-   (Lowzy or Akrivos Agency) and flip `showStudioName` to `true` if you want
-   it next to your name in the nav. Leave it as-is to skip a studio name
-   entirely.
-2. **Contact links.** `CONTACT.email`, `.github`, `.resume`, `.linkedin` in
-   `src/lib/content.ts`. Drop your resume PDF in `/public/resume.pdf` and
-   point `CONTACT.resume` at `/resume.pdf`.
-3. **Project screenshots and demo links.** Each entry in `PROJECTS` has an
-   `imagePlaceholder` describing what shot to drop in, and a `links.demo` /
-   `links.repo` that's `undefined` until you have a real URL. Once you have
-   an image, swap the placeholder `<div>` in `src/components/work-feed.tsx`
-   for a real `next/image`.
-4. **Testimonials.** No `proof` line is filled in for any project — add one
-   only once you have a real, attributable quote (Sam on Allsenadro,
-   Benjamin on SmartParcel). The UI slot is already there
-   (`project.proof` in `work-feed.tsx`).
-5. **Company links in the bio.** `Lightbulb Concept` and `Techvault` are
-   plain text in `src/app/page.tsx` because no public URL was confirmed —
-   wrap them in a `<Link>` once you have one, matching how Burti/Allsenadro
-   already link internally.
+- **All copy and facts live in `src/lib/content.ts`.** House rule: nothing
+  invented. Every stat, date and skill traces to the CV (`public/resume.pdf`)
+  or something Kay stated. Unwritten fields stay `undefined` and don't render.
+- **Design tokens** are in `src/app/globals.css` (RGB channels, so Tailwind
+  opacity modifiers work): warm paper and ink, near-black bands, and one
+  pastel per kind of work — lavender = products, mint = cloud, butter =
+  client web and the greeting. Green only ever means "live".
+- **Type:** Pixelify Sans (self-hosted via `@fontsource/pixelify-sans`) for
+  titles on chips only; Geist for reading; Geist Mono for labels.
+- **The signature move:** words on chips. `.chip-sq` rounds into a pill on
+  hover, `.chip-pill` squares off (`globals.css`). Shapes alternate in a row.
+- **Shared primitives** are in `src/components/ui.tsx` — `Container`,
+  `Chip`, `PixelTitle`, `SectionHeader`, `Status`, `Stack`.
+- Years of experience are computed from `CAREER_START`, so they never go stale.
 
-## What was deliberately left out
+## Still to fill in (all in `src/lib/content.ts`)
 
-Per the brief: no German language line (not confirmed as genuinely
-conversational), and no Lightbulb Concept satisfaction/conversion stats
-(unconfirmed source). Add either back in `src/lib/content.ts` /
-`src/app/page.tsx` once they're verifiable.
+1. **Case-study write-ups** — `problem`, `hardPart`, `result` marked `TODO(Kay)`
+   for Burti, Allsenadro, SmartParcel and the AWS deployment.
+2. **Screenshots** — Allsenadro, Interstate Securities, OSOAFOUNDATION. Drop a
+   1600×1000 `.webp` in `public/work/` and set `image`.
+3. **Links** — `links.demo` / `links.repo` per project (Wave$tar live URL; the
+   AWS/Terraform repo once public).
+4. **Booking link** — `CONTACT.booking` turns on "Book a call" everywhere.
+5. **Testimonials** — `proof` per project, only with a real attributable quote.
+6. **`NOW` / `NOW_UPDATED`** — refresh when things change.
 
 ## Run it
 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # production build check
+npm run build    # production build check (includes lint + types)
 ```
-
-Deploys straight to Vercel (`vercel deploy`) once pushed to a git repo.
-
-## The signature flourish
-
-Press `/` anywhere on the site for a small terminal-style panel (`whoami`,
-`cat now.txt`) — a nod to being an engineer rather than a decorative
-animation. Lives in `src/components/shortcuts-overlay.tsx`.

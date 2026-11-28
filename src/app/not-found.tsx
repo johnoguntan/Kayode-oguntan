@@ -1,27 +1,22 @@
 import Link from "next/link";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
+import { Container, Label, PixelTitle } from "@/components/ui";
 
 export default function NotFound() {
   return (
     <>
       <Nav />
-      <main className="mx-auto flex min-h-[60vh] max-w-content flex-col justify-center px-6 py-20">
-        <p className="font-mono text-xs text-ink-soft">$ cat ./this-page</p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
-          404: cat: no such file or directory
-        </h1>
-        <p className="mt-5 max-w-[52ch] text-ink-soft">
-          Whatever you were looking for isn&rsquo;t here. It either moved, never
-          existed, or I broke a link somewhere &mdash; worth a screenshot if the
-          latter.
-        </p>
-        <Link
-          href="/"
-          className="mt-8 inline-flex w-fit items-center gap-2 border border-line px-4 py-2 font-mono text-sm text-ink transition-colors hover:border-signal hover:text-signal"
-        >
-          cd ~
-        </Link>
+      <main>
+        <Container className="flex min-h-[60vh] flex-col justify-center gap-6 py-24">
+          <Label>Error 404</Label>
+          <PixelTitle as="h1" size="display" words={["Page", "not", "found."]} tones={["chip", "butter", "chip"]} />
+          <p className="max-w-[46ch] text-lg text-ink-soft">This page moved or never existed. If a link on this site sent you here, I&rsquo;d like to know.</p>
+          <div className="flex flex-wrap gap-1.5">
+            <Link href="/" className="chip-pill inline-flex h-12 items-center bg-ink px-5 font-mono text-[0.75rem] uppercase tracking-[0.06em] text-paper">Back home</Link>
+            <Link href="/work" className="chip-sq inline-flex h-12 items-center bg-chip px-5 font-mono text-[0.75rem] uppercase tracking-[0.06em] hover:bg-ink hover:text-paper">See the work</Link>
+          </div>
+        </Container>
       </main>
       <Footer />
     </>

@@ -1,251 +1,143 @@
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  Code,
-  Database,
-  CloudArrowUp,
-  Plugs,
-  ClockCounterClockwise,
-} from "@phosphor-icons/react/dist/ssr";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
-import { WorkFeed } from "@/components/work-feed";
 import { Reveal } from "@/components/reveal";
-import { HeroHeadline } from "@/components/hero-headline";
-import { Marquee } from "@/components/marquee";
-import { Magnetic } from "@/components/magnetic";
-import { ShortcutsOverlay } from "@/components/shortcuts-overlay";
-import { DropEffect } from "@/components/drop-effect";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { SignatureStamp } from "@/components/signature-stamp";
-import { HeroTerminal } from "@/components/hero-terminal";
-import { ScrollCue } from "@/components/scroll-cue";
 import { ContactCTA } from "@/components/contact-cta";
-import { SpotlightCard } from "@/components/spotlight-card";
-import { PERSON, PROJECTS, STACK, NOW, EMPLOYMENT, EDUCATION } from "@/lib/content";
-
-// One icon per stack group, keyed exactly to content.ts — a deliberate,
-// hand-picked mapping rather than a generic bullet.
-const STACK_ICONS: Record<string, typeof Code> = {
-  Frontend: Code,
-  "Backend & data": Database,
-  "Cloud & DevOps": CloudArrowUp,
-  "Product & integrations": Plugs,
-  "Earlier career": ClockCounterClockwise,
-};
+import { HireActions } from "@/components/hire-actions";
+import { Services } from "@/components/services";
+import { WorkCard } from "@/components/work-card";
+import { ArchitectureMap } from "@/components/architecture-map";
+import { Experience } from "@/components/experience";
+import { Container, PixelTitle, SectionHeader, Status } from "@/components/ui";
+import { AVAILABILITY, CLOUD_PROJECTS, PROJECTS, WORDPRESS_PROJECTS, yearsOfExperience } from "@/lib/content";
 
 export default function Home() {
-  const featured = PROJECTS.slice(0, 3);
-  const marqueeItems = Object.values(STACK).flat();
+  const years = yearsOfExperience();
+  const featured = PROJECTS.filter((p) => p.caseStudy).slice(0, 3);
+  const liveClientSites = WORDPRESS_PROJECTS.filter((p) => p.status.toLowerCase().startsWith("live")).length;
+
+  // Every number is a fact from the CV or the projects below.
+  const stats: { value: string; label: string; tone: string }[] = [
+    { value: `${years}`, label: "years shipping production systems", tone: "bg-lavender" },
+    { value: "~80", label: "client builds through Techvault", tone: "bg-chip" },
+    { value: `${liveClientSites}`, label: "client sites still live", tone: "bg-butter" },
+    { value: `${PROJECTS.length + CLOUD_PROJECTS.length}`, label: "products & cloud builds in 2026", tone: "bg-mint" },
+  ];
 
   return (
     <>
       <Nav />
-      <main className="mx-auto max-w-content px-6">
-        {/* Bio: editorial hero. One signature moment — a small letterhead mark, not wallpaper. */}
-        <section className="relative grid grid-cols-1 pb-12 pt-14 md:grid-cols-12 md:gap-10 md:pb-16 md:pt-20">
-          <div className="relative md:col-span-8">
-            <Reveal>
-              <p className="font-mono text-xs text-ink-soft">{PERSON.location}</p>
+      <main>
+        {/* Hero */}
+        <section>
+          <Container className="flex min-h-[calc(100svh-4.5rem)] flex-col justify-between gap-16 pb-10 pt-10 md:pt-16">
+            <Reveal onLoad className="flex flex-wrap gap-1.5">
+              {AVAILABILITY.open && <Status active>{AVAILABILITY.headline}</Status>}
+              <Status>{AVAILABILITY.timezone}</Status>
             </Reveal>
-            <HeroHeadline
-              text="Full-stack developer and cloud engineer."
-              className="mt-5 max-w-[15ch] text-[2.75rem] font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl"
-            />
-            <Reveal delay={0.35}>
-              <p className="mt-8 max-w-[58ch] text-lg leading-relaxed text-ink-soft">
-                I like software that has to hold up under pressure — real
-                users, real money, real deadlines. That instinct came from
-                years at Lightbulb Concept and Techvault; it&rsquo;s what I
-                bring now to independent builds like{" "}
-                <Link href="/work#burti" className="text-ink underline decoration-line underline-offset-4 hover:decoration-signal">
-                  Burti
-                </Link>
-                , a subscription platform for underground artists, and{" "}
-                <Link href="/work#allsenadro" className="text-ink underline decoration-line underline-offset-4 hover:decoration-signal">
-                  Allsenadro
-                </Link>
-                , where I was the engineering half of a two-person team.{" "}
-                {PERSON.positioning}
-              </p>
-            </Reveal>
-          </div>
 
-          <div className="relative mt-12 md:col-span-4 md:mt-0">
-            <Reveal delay={0.15}>
-              <SignatureStamp />
+            <Reveal onLoad delay={0.08}>
+              <PixelTitle
+                as="h1"
+                size="display"
+                words={["Full-stack", "products,", "and the", "cloud", "they run on."]}
+                tones={["chip", "lavender", "chip", "mint", "chip"]}
+               
+              />
             </Reveal>
-            <Reveal delay={0.4}>
-              <dl className="mt-8 grid grid-cols-3 gap-6 border-t border-line pt-6 text-sm md:mt-10 md:grid-cols-1 md:gap-0 md:divide-y md:divide-line md:border-t-0 md:pt-0">
-                <div className="md:py-5 md:first:pt-0">
-                  <dt className="font-mono text-xs text-ink-soft">Experience</dt>
-                  <dd className="mt-1.5 text-ink">7 years</dd>
+
+            <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-end">
+              <Reveal onLoad delay={0.16} className="md:col-span-7">
+                <p className="max-w-[54ch] text-lg leading-relaxed text-ink-soft text-pretty md:text-xl">
+                  Music and code are the two things I can&rsquo;t stop doing.{" "}
+                  <Link href="/work/burti" className="rounded-sq bg-lavender px-1.5 text-ink hover:bg-ink hover:text-paper">
+                    Burti
+                  </Link>{" "}
+                  is where they meet: Nigerian artists get paid by the fans who love them, not by streaming payouts that barely
+                  register. The rest of the time I ship products end to end, from{" "}
+                  <Link href="/work/pagewrit" className="rounded-sq bg-lavender px-1.5 text-ink hover:bg-ink hover:text-paper">
+                    a native Mac app
+                  </Link>{" "}
+                  to the cloud network under it. I don&rsquo;t do halfway. If I&rsquo;m in, I&rsquo;m all in.
+                </p>
+                <div className="mt-8">
+                  <HireActions />
                 </div>
-                <div className="md:py-5">
-                  <dt className="font-mono text-xs text-ink-soft">Currently</dt>
-                  <dd className="mt-1.5 text-ink">Open to full-stack / cloud roles</dd>
-                </div>
-                <div className="md:py-5 md:last:pb-0">
-                  <dt className="font-mono text-xs text-ink-soft">Studying</dt>
-                  <dd className="mt-1.5 text-ink">Cloud Engineering, AltSchool Nigeria</dd>
-                </div>
-              </dl>
-            </Reveal>
-            <Reveal delay={0.5}>
-              <div className="mt-8">
-                <HeroTerminal />
-              </div>
-            </Reveal>
-          </div>
-          <ScrollCue />
+              </Reveal>
+              <Reveal onLoad delay={0.24} className="md:col-span-5">
+                <dl className="grid grid-cols-2 gap-1.5">
+                  {stats.map((s, i) => (
+                    <div key={s.label} className={`${i % 3 === 0 ? "chip-sq" : "chip-pill"} ${s.tone} flex flex-col justify-between gap-3 px-5 py-4 ${i % 3 === 0 ? "" : "rounded-[28px]"}`}>
+                      <dd className="font-pixel text-4xl leading-none">{s.value}</dd>
+                      <dt className="text-sm leading-snug text-ink/75">{s.label}</dt>
+                    </div>
+                  ))}
+                </dl>
+              </Reveal>
+            </div>
+          </Container>
         </section>
 
-        {/* Work feed */}
-        <section id="work" className="py-16 md:py-20">
-          <div className="flex items-end justify-between gap-4">
-            <Reveal>
-              <h2 className="text-2xl font-medium tracking-tight text-ink">Selected work</h2>
-            </Reveal>
-            <Magnetic strength={0.4}>
-              <Link
-                href="/work"
-                className="inline-flex shrink-0 items-center gap-1 text-sm text-ink-soft transition-colors hover:text-signal"
-              >
-                All work <ArrowUpRight size={14} weight="bold" />
+        <Container>
+          <section id="work" className="scroll-mt-20 pt-24 md:pt-32">
+            <SectionHeader index="01" words={["Selected", "work"]} tones={["lavender", "chip"]}>
+              Products I designed, built and shipped, end to end or as the engineering half of a small team.
+            </SectionHeader>
+            <div className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-12">
+              {featured.map((p, i) => (
+                <Reveal
+                  key={p.slug}
+                  className={i === 0 ? "md:col-span-7" : i === 1 ? "md:col-span-5 md:mt-28" : "md:col-span-8 md:col-start-3"}
+                >
+                  <WorkCard project={p} kind="product" tall={i === 1} priority={i === 0} />
+                </Reveal>
+              ))}
+            </div>
+            <div className="mt-8 flex justify-center">
+              <Link href="/work" className="chip-pill inline-flex h-12 items-center bg-chip px-5 font-mono text-[0.75rem] uppercase tracking-[0.06em] hover:bg-ink hover:text-paper">
+                All work ({PROJECTS.length + CLOUD_PROJECTS.length + WORDPRESS_PROJECTS.length}) →
               </Link>
-            </Magnetic>
-          </div>
-          <div className="mt-4">
-            <WorkFeed projects={featured} />
-          </div>
-        </section>
-
-        {/* One marquee, one place: the stack, in motion, between sections. */}
-        <Marquee items={marqueeItems} />
-
-        {/* Stack: a full-bleed break in the page's rhythm, an asymmetric
-            bento grid sized by how much is actually in each group, and a
-            spotlight border that responds to the cursor instead of a flat
-            hover state. */}
-        <section className="relative mx-[calc(50%-50vw)] w-screen bg-paper-raised">
-          <div className="mx-auto max-w-content px-6 py-16 md:py-20">
-            <Reveal>
-              <h2 className="text-2xl font-medium tracking-tight text-ink">Stack</h2>
-            </Reveal>
-            <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:[grid-auto-flow:dense]">
-              {Object.entries(STACK).map(([group, items], i) => {
-                const Icon = STACK_ICONS[group] ?? Code;
-                const wide = items.length >= 6;
-                return (
-                  <Reveal
-                    key={group}
-                    delay={i * 0.05}
-                    className={`col-span-2 ${wide ? "lg:col-span-2" : "lg:col-span-1"}`}
-                  >
-                    <SpotlightCard className="block h-full" color={i % 2 === 0 ? "signal" : "accent"}>
-                      <div className="flex h-full flex-col p-6 md:p-7">
-                        <div className="flex items-center justify-between">
-                          <Icon
-                            size={20}
-                            weight="light"
-                            className={i % 2 === 0 ? "text-signal" : "text-accent"}
-                          />
-                          <span className="font-mono text-xs text-ink-soft/50">
-                            {String(i + 1).padStart(2, "0")}
-                          </span>
-                        </div>
-                        <h3 className="mt-4 text-sm text-ink-soft">{group}</h3>
-                        <ul className="mt-4 flex flex-wrap gap-2">
-                          {items.map((item) => (
-                            <li
-                              key={item}
-                              className="rounded-full border border-line px-2.5 py-1 text-xs text-ink transition-colors hover:border-signal/60 hover:text-signal"
-                            >
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </SpotlightCard>
-                  </Reveal>
-                );
-              })}
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* Experience + education: compact two-column list */}
-        <section className="border-t border-line py-16 md:py-20">
-          <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
-            <div>
-              <Reveal>
-                <h2 className="text-2xl font-medium tracking-tight text-ink">Experience</h2>
-              </Reveal>
-              <ul className="mt-8 space-y-6">
-                {EMPLOYMENT.map((job, i) => (
-                  <Reveal key={job.role + job.org} delay={i * 0.04}>
-                    <li>
-                      <p className="text-ink">{job.role}</p>
-                      <p className="text-sm text-ink-soft">{job.org}</p>
-                      <p className="mt-1 font-mono text-xs text-ink-soft">{job.period}</p>
-                      {job.note && (
-                        <p className="mt-2 max-w-[48ch] text-sm text-ink-soft">{job.note}</p>
-                      )}
-                    </li>
-                  </Reveal>
-                ))}
-              </ul>
+          <section id="infrastructure" className="scroll-mt-20 pt-24 md:pt-32">
+            <SectionHeader index="02" words={["The", "cloud", "half"]} tones={["chip", "mint", "chip"]}>
+              AWS and Azure networks defined in Terraform: private subnets, load balancers, bastions and hub-and-spoke routing.
+            </SectionHeader>
+            <div className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-2">
+              {CLOUD_PROJECTS.map((p) => (
+                <Reveal key={p.slug}>
+                  <WorkCard project={p} kind="cloud" />
+                </Reveal>
+              ))}
             </div>
-            <div>
-              <Reveal>
-                <h2 className="text-2xl font-medium tracking-tight text-ink">Education</h2>
-              </Reveal>
-              <ul className="mt-8 space-y-6">
-                {EDUCATION.map((ed, i) => (
-                  <Reveal key={ed.name} delay={i * 0.04}>
-                    <li>
-                      <p className="text-ink">{ed.name}</p>
-                      <p className="text-sm text-ink-soft">{ed.org}</p>
-                      <p className="mt-1 font-mono text-xs text-ink-soft">{ed.period}</p>
-                    </li>
-                  </Reveal>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
+          </section>
 
-        {/* Now */}
-        <section className="border-t border-line py-16 md:py-20">
-          <Reveal>
-            <div className="flex items-baseline gap-3">
-              <h2 className="text-2xl font-medium tracking-tight text-ink">Now</h2>
-              <span className="font-mono text-xs italic text-ink-soft/70">
-                (true as of whenever I last updated this)
-              </span>
-            </div>
-          </Reveal>
-          <ul className="mt-8 max-w-[60ch] divide-y divide-line">
-            {NOW.map((line, i) => (
-              <Reveal key={line} delay={i * 0.05}>
-                <li className="flex gap-5 py-4">
-                  <span className={`font-mono text-xs ${i % 2 === 0 ? "text-signal" : "text-accent"}`}>
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-ink-soft">{line}</span>
-                </li>
-              </Reveal>
-            ))}
-          </ul>
-        </section>
+          <section id="stack" className="scroll-mt-20 pt-24 md:pt-32">
+            <SectionHeader index="03" words={["Every", "layer,", "one", "engineer"]} tones={["chip", "pink", "chip", "butter"]}>
+              The stack, organised the way the software actually runs, from the interface down to the network, with the
+              shipped work behind each layer.
+            </SectionHeader>
+            <ArchitectureMap />
+          </section>
+
+          <section id="services" className="scroll-mt-20 pt-24 md:pt-32">
+            <SectionHeader index="04" words={["Hire", "me", "for"]} tones={["chip", "lavender", "chip"]}>
+              Full-time, contract, or a single well-scoped build.
+            </SectionHeader>
+            <Services />
+          </section>
+
+          <section id="experience" className="scroll-mt-20 pb-24 pt-24 md:pb-32 md:pt-32">
+            <SectionHeader index="05" words={[`${years} years,`, "since", "2018"]} tones={["butter", "chip", "chip"]}>
+              From client sites at Techvault and Lightbulb Concept to owning the whole stack.
+            </SectionHeader>
+            <Experience />
+          </section>
+        </Container>
       </main>
-
-      <ContactCTA />
-
+      <ContactCTA index="06" />
       <Footer />
-      <ShortcutsOverlay />
-      <DropEffect />
-      <ThemeToggle />
     </>
   );
 }
