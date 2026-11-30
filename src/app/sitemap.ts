@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL, CASE_STUDIES } from "@/lib/content";
+import { SITE_URL, CASE_STUDIES, ARTICLES } from "@/lib/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -12,5 +12,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
+    ...(ARTICLES.length > 0
+      ? [
+          { url: `${SITE_URL}/writing`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.7 },
+          ...ARTICLES.map((a) => ({
+            url: `${SITE_URL}/writing/${a.slug}`,
+            lastModified: new Date(a.date),
+            changeFrequency: "yearly" as const,
+            priority: 0.6,
+          })),
+        ]
+      : []),
   ];
 }

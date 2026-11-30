@@ -22,9 +22,17 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   if (!project) return {};
   return {
     title: `${project.name} case study`,
-    description: project.oneLiner,
-    openGraph: { title: `${project.name}: a case study by ${PERSON.name}`, description: project.oneLiner },
+    description: metaDescription(project.oneLiner),
+    alternates: { canonical: `/work/${project.slug}` },
+    openGraph: { title: `${project.name}: a case study by ${PERSON.name}`, description: metaDescription(project.oneLiner) },
   };
+}
+
+/** Search engines cut descriptions around 155 characters: trim at a word boundary. */
+function metaDescription(text: string, max = 155) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
 }
 
 const TONE_BG: Record<string, string> = { lavender: "bg-lavender", mint: "bg-mint", butter: "bg-butter" };

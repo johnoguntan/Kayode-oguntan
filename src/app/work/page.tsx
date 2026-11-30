@@ -9,6 +9,7 @@ import { CLOUD_PROJECTS, PROJECTS, WORDPRESS_PROJECTS } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Work",
   description: "Products, cloud infrastructure, and client web builds by Kayode Oguntan.",
+  alternates: { canonical: "/work" },
 };
 
 export default function WorkPage() {

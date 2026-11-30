@@ -33,9 +33,9 @@ export const PERSON = {
   role: "Senior Software Engineer",
   disciplines: ["Full-stack", "Cloud", "DevOps"],
   location: "Lagos, Nigeria",
-  seoTitle: "Kayode Oguntan | Senior Software Engineer (Full-Stack & Cloud)",
+  seoTitle: "Kayode Oguntan | Full-Stack Developer & Cloud Engineer, Lagos",
   seoDescription:
-    "Senior software engineer in Lagos (UTC+1). Full-stack products in Next.js, TypeScript and PostgreSQL, and the AWS/Azure infrastructure under them with Terraform and Docker. Open to remote roles and freelance builds.",
+    "Kayode Oguntan: full-stack developer and cloud engineer in Lagos, Nigeria. Web, iOS and macOS products, and the AWS and Azure cloud they run on.",
 };
 
 /**
@@ -676,3 +676,21 @@ export const SERVICES: { title: string; body: string; proof: { label: string; hr
 
 /** Every project with a case-study page, in reading order. */
 export const CASE_STUDIES: Project[] = [...PROJECTS, ...CLOUD_PROJECTS].filter((p) => p.caseStudy);
+
+/**
+ * Writing. Empty until the first article exists: the /writing pages, the nav
+ * link and the sitemap entries all appear automatically once this has an entry.
+ * Each article is plain data (no CMS): sections of paragraphs, optional code.
+ */
+export type Article = {
+  slug: string;
+  title: string;
+  date: string; // YYYY-MM-DD
+  summary: string; // ~155 characters: used as the search description
+  tags: string[];
+  /** Case study this article grew out of, e.g. "burti". */
+  project?: string;
+  sections: { heading?: string; paragraphs: string[]; code?: { lang: string; text: string } }[];
+};
+
+export const ARTICLES: Article[] = [];

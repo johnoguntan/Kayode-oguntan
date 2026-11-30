@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "@fontsource/pixelify-sans/500.css";
 import "./globals.css";
 import { PERSON, SITE_URL } from "@/lib/content";
+import { StructuredData } from "@/components/structured-data";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -51,6 +52,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased bg-paper text-ink`}
       >
+        <StructuredData />
         {children}
       </body>
     </html>

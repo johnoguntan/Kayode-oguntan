@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
@@ -10,6 +11,9 @@ import { ArchitectureMap } from "@/components/architecture-map";
 import { Experience } from "@/components/experience";
 import { Container, PixelTitle, SectionHeader, Status } from "@/components/ui";
 import { AVAILABILITY, CLOUD_PROJECTS, PROJECTS, WORDPRESS_PROJECTS, yearsOfExperience } from "@/lib/content";
+
+// Canonical set per page (not in the layout), so no page inherits the home URL.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   const years = yearsOfExperience();
@@ -34,6 +38,9 @@ export default function Home() {
             <Reveal onLoad className="flex flex-wrap gap-1.5">
               {AVAILABILITY.open && <Status active>{AVAILABILITY.headline}</Status>}
               <Status>{AVAILABILITY.timezone}</Status>
+              <p className="w-full pt-3 font-mono text-[0.8rem] uppercase tracking-[0.06em] text-ink-soft">
+                Kayode Oguntan · Full-stack developer &amp; cloud engineer · Lagos, Nigeria
+              </p>
             </Reveal>
 
             <Reveal onLoad delay={0.08}>
@@ -58,7 +65,11 @@ export default function Home() {
                   <Link href="/work/pagewrit" className="rounded-sq bg-lavender px-1.5 text-ink hover:bg-ink hover:text-paper">
                     a native Mac app
                   </Link>{" "}
-                  to the cloud network under it. I don&rsquo;t do halfway. If I&rsquo;m in, I&rsquo;m all in.
+                  to the cloud network under it. If you have something you want built, or you just want to talk music,{" "}
+                  <a href="#contact" className="rounded-sq bg-butter px-1.5 text-ink hover:bg-ink hover:text-paper">
+                    let&rsquo;s talk
+                  </a>
+                  .
                 </p>
                 <div className="mt-8">
                   <HireActions />

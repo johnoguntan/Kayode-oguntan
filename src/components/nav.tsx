@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PERSON, CONTACT } from "@/lib/content";
+import { PERSON, CONTACT, ARTICLES } from "@/lib/content";
 import { LogoMark } from "./logo";
 import { Greeting } from "./greeting";
 
@@ -7,10 +7,12 @@ const LINKS = [
   { label: "Work", href: "/work" },
   { label: "Stack", href: "/#stack" },
   { label: "Experience", href: "/#experience" },
+  // Writing shows up in the nav only once there's something to read.
+  ...(ARTICLES.length > 0 ? [{ label: "Writing", href: "/writing" }] : []),
   { label: "Contact", href: "/#contact" },
 ];
 
-export function Nav({ active }: { active?: "work" }) {
+export function Nav({ active }: { active?: "work" | "writing" }) {
   return (
     <header className="sticky top-0 z-40 bg-paper/90 backdrop-blur-md">
       <nav className="mx-auto flex h-[4.5rem] max-w-content items-center justify-between gap-4 px-5 sm:px-8">
@@ -23,7 +25,7 @@ export function Nav({ active }: { active?: "work" }) {
         </Link>
         <ul className="hidden items-center gap-1.5 md:flex">
           {LINKS.map((l, i) => {
-            const on = active === "work" && l.href === "/work";
+            const on = (active === "work" && l.href === "/work") || (active === "writing" && l.href === "/writing");
             return (
               <li key={l.href}>
                 <Link
