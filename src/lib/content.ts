@@ -307,18 +307,6 @@ export const PROJECTS: Project[] = [
       result: "The COO asked me to move forward with it, then brought me onto a confidential project.",
     },
   },
-  {
-    slug: "wavestar",
-    name: "Wave$tar artist site",
-    year: "2026",
-    oneLiner: "Artist site with a custom brand system, video hero, discography and tour dates.",
-    detail: "A full Next.js 14 App Router build, March to April 2026.",
-    stack: ["Next.js 14", "TypeScript"],
-    status: "Client build",
-    role: "Solo build",
-    links: { demo: undefined, repo: undefined }, // TODO(Kay): live URL
-    imagePlaceholder: "Homepage with video hero, 1600x1000",
-  },
 ];
 
 /** Infrastructure work — checked against the Terraform and the capstone notes. */

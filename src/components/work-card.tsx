@@ -39,7 +39,11 @@ export function WorkCard({
         <span className="chip-sq bg-paper/10 px-2.5 py-1.5 text-[0.8rem] text-paper/85">{project.role}</span>
       </div>
 
-      <div className={`relative mx-4 sm:mx-10 ${tall ? "aspect-[4/3]" : "aspect-[16/10]"}`}>
+      <div
+        className={`relative mx-4 sm:mx-10 ${
+          project.image ? (tall ? "aspect-[4/3]" : "aspect-[16/10]") : "flex items-center py-4 md:min-h-[18rem]"
+        }`}
+      >
         {project.image ? (
           <Image
             src={project.image}
@@ -50,11 +54,11 @@ export function WorkCard({
             className="rounded-[6px] object-cover object-top transition-transform duration-[1.2s] ease-toy group-hover:scale-[1.02]"
           />
         ) : project.diagram ? (
-          <div className="flex h-full items-center">
+          <div className="flex w-full items-center">
             <FlowDiagram nodes={project.diagram} onDark className="w-full" />
           </div>
         ) : (
-          <ol className="flex h-full flex-col justify-center gap-3 font-mono text-[0.8rem] leading-relaxed text-night-soft">
+          <ol className="flex w-full flex-col justify-center gap-3 font-mono text-[0.8rem] leading-relaxed text-night-soft">
             {(project.caseStudy?.built ?? [project.detail]).slice(0, 4).map((b, i) => (
               <li key={b} className="flex gap-3">
                 <span className="text-paper/40">{String(i + 1).padStart(2, "0")}</span>
